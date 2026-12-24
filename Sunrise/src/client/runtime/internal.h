@@ -18,5 +18,6 @@ extern StageState g_mainStage;
 extern StageState g_graphicsStage;
 extern StageState g_platformStage;
 extern HMODULE g_platformModule;
+extern HMODULE g_sunsetModule;
 
 } // namespace sunrise::client::runtime

@@ -337,7 +337,7 @@ bool initialize(void* module) noexcept {
         } else if (!server::initialize()) {
             stage = "server";
         } else if (settings::activates_client_hooks(settings::role())
-                   && !client::initialize(module)) {
+                   && !client::runtime::initialize(module)) {
             stage = "client";
         }
     }
@@ -349,7 +349,7 @@ bool initialize(void* module) noexcept {
         log::write_elapsed(log::Channel::core, "ev=initialize phase=complete", startedTick, "fail");
         // Reverse every stage because the failing expression may have completed earlier stages.
         if (settings::activates_client_hooks(settings::role())) {
-            (void)client::shutdown();
+            (void)client::runtime::shutdown();
         }
         server::shutdown();
         middleware::shutdown();
@@ -379,7 +379,7 @@ bool shutdown() noexcept {
     if (!g_initialized.load(std::memory_order_acquire)) {
         return true;
     }
-    if (settings::activates_client_hooks(settings::role()) && !client::shutdown()) {
+    if (settings::activates_client_hooks(settings::role()) && !client::runtime::shutdown()) {
         // Server and State must remain valid while any Client hook is attached.
         return false;
     }

@@ -150,7 +150,7 @@ bool activate_main_once() noexcept {
     return g_lifecycle.lock_write([](Lifecycle& lifecycle) {
         if (!lifecycle.mainActivationDone && core::is_initialized()) {
             lifecycle.mainActivationDone = true;
-            lifecycle.mainActivationResult = client::activate_main_once();
+            lifecycle.mainActivationResult = client::runtime::activate_main_once();
         }
         return lifecycle.mainActivationResult;
     });
@@ -169,7 +169,7 @@ void activate_graphics_once() noexcept {
     g_lifecycle.lock_write([](Lifecycle& lifecycle) {
         if (!lifecycle.graphicsActivationAttempted && core::is_initialized()) {
             lifecycle.graphicsActivationAttempted = true;
-            (void)client::activate_graphics_once();
+            (void)client::runtime::activate_graphics_once();
         }
     });
 }
@@ -185,7 +185,7 @@ void activate_platform_once(const void* callerAddress) noexcept {
         if (!lifecycle.platformActivationAttempted
             && g_initialized.load(std::memory_order_acquire)) {
             lifecycle.platformActivationAttempted = true;
-            (void)client::activate_platform_once(callerModule);
+            (void)client::runtime::activate_platform_once(callerModule);
         }
     });
 }

@@ -5,6 +5,19 @@
 namespace sunrise::client {
 
 /**
+ * Initializes the Sunset (Sunrise) module handle for audio override support.
+ */
+void init_sunset_module(void* module) noexcept;
+
+/**
+ * Gets the loaded Sunset (Sunrise) DLL module handle.
+ * @return The loaded Sunrise DLL module handle, or nullptr.
+ */
+[[nodiscard]] HMODULE get_sunset_module() noexcept;
+
+namespace runtime {
+
+/**
  * Initializes Client-owned process state without installing hooks.
  * @param module Loaded DLL module used for module-relative Client configuration.
  */
@@ -25,5 +38,7 @@ namespace sunrise::client {
 
 /** Removes Client hooks and clears resolved process targets. */
 [[nodiscard]] bool shutdown() noexcept;
+
+} // namespace runtime
 
 } // namespace sunrise::client

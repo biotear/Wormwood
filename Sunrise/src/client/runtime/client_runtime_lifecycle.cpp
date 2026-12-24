@@ -39,10 +39,11 @@
 #include "internal.h"
 #include "runtime.h"
 
-namespace sunrise::client {
+namespace sunrise::client::runtime {
 
 /** Initializes Client-owned process state without installing hooks. */
 bool initialize(void* module) noexcept {
+    init_sunset_module(module);
     content::activity::sdk_generation::initialize(
         module, {core::settings::get().activitySdkGeneration.luaDeclarations});
     // Loaded before the pages register, so each page draws saved values on its first frame.
@@ -211,4 +212,4 @@ bool shutdown() noexcept {
     return true;
 }
 
-} // namespace sunrise::client
+} // namespace sunrise::client::runtime

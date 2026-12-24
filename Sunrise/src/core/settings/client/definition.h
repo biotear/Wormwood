@@ -24,6 +24,8 @@ struct Settings {
     external::Settings externalServer;
     /** Replaces stock bootflow textures that have matching DDS assets embedded in Sunrise. */
     bool customBootflowTextures{true};
+    /** Replaces stock main menu music with the embedded custom WEM resource. */
+    bool customMainMenuMusic{true};
     /** Moves the four Arrivals leg mods into the leg plug set, so the leg mod menu lists them. */
     bool socketMenuRouting{false};
     /**

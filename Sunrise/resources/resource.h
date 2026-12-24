@@ -31,6 +31,14 @@
 #define IDR_BOOTFLOW_TEXTURE_80A14636 2026
 #define IDR_BOOTFLOW_TEXTURE_80A146D5 2031
 
+/** Custom main menu music WEM file consumed by the runtime audio override. */
+#define IDR_CUSTOM_MAIN_MENU_MUSIC 2032
+
+/** Build-scoped faction turn-in relationships are static content, not player-save rows. */
+#define IDR_FACTION_TURN_IN_CONTENT 112
+/** Embedded OGG Vorbis main-menu music for the sidecar override player. */
+#define IDR_MAIN_MENU_MUSIC_OGG 113
+
 /** The four numeric fields of the version resource, in FILEVERSION order. */
 #define SUNRISE_VER_MAJOR 0
 #define SUNRISE_VER_MINOR 6

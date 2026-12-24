@@ -37,9 +37,6 @@ namespace {
 }
 
 } // namespace
-} // namespace sunrise::client::runtime
-
-namespace sunrise::client {
 
 /** Resolves targets in one loaded Steam networking image and installs its hook group once. */
 bool activate_platform_once(HMODULE networkingModule) noexcept {
@@ -96,4 +93,4 @@ bool activate_platform_once(HMODULE networkingModule) noexcept {
     return true;
 }
 
-} // namespace sunrise::client
+} // namespace sunrise::client::runtime

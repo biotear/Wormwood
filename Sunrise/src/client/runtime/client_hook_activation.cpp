@@ -20,9 +20,11 @@
 #include "../diagnostics/test_input/test_input.h"
 #include "../executable/image.h"
 #include "../hooks/account_registration/account_registration.h"
+#include "runtime.h"
 #include "../hooks/assert_handler/assert_handler_lifecycle.h"
 #include "../hooks/async_io/async_io_lifetime_guard.h"
 #include "../hooks/bootflow/bootflow_hook_lifecycle.h"
+#include "../hooks/audio/audio_override.h"
 #include "../hooks/cine_probe/cine_probe.h"
 #include "../hooks/config_getter/config_getter_lifecycle.h"
 #include "../hooks/cursor/runtime.h"
@@ -45,7 +47,6 @@
 #include "../patterns/registry.h"
 #include "../targets/game.h"
 #include "internal.h"
-#include "runtime.h"
 
 namespace sunrise::client::runtime {
 
@@ -172,7 +173,7 @@ void clear_game_targets() noexcept {
         const auto rollbackAdapters = []() noexcept {
             // Each uninstall retains its native ownership when an in-flight call prevents removal.
             bool removed = hooks::instance_mutex::uninstall();
-            removed = hooks::machine_id::uninstall() && removed;
+            removed = sunrise::client::hooks::machine_id::uninstall() && removed;
             removed = hooks::account_registration::uninstall() && removed;
             if (!removed) {
                 core::log::write(core::log::Channel::client,
@@ -227,6 +228,10 @@ void clear_game_targets() noexcept {
     (void)hooks::package_path::install();
     // Boot-step and slice-set accessors plus the lifetime gate probe; each reports its own outcome.
     (void)hooks::bootflow::install();
+    // Initialize Sunset module handle for audio override resource loading.
+    init_sunset_module(nullptr);
+    // Main menu music override for custom WEM files.
+    (void)hooks::audio::install(static_cast<void*>(nullptr));
     // The launcher calls the Director's own selection entry points; nothing is detoured.
     (void)activity::mission_launch::install();
     // Always attached: its hooks also carry fly, sword skate and the frame polls.
@@ -257,10 +262,6 @@ void clear_game_targets() noexcept {
 }
 
 } // namespace
-
-} // namespace sunrise::client::runtime
-
-namespace sunrise::client {
 
 /** Resolves main-image targets and installs required game hooks once. */
 bool activate_main_once() noexcept {
@@ -337,4 +338,4 @@ bool activate_graphics_once() noexcept {
     return true;
 }
 
-} // namespace sunrise::client
+} // namespace sunrise::client::runtime
