@@ -56,7 +56,7 @@ constexpr float kTitleTextRatio = 1.5F;
 /** Half a difference centers one item against a taller one. */
 constexpr float kHalfExtent = 2.0F;
 /** The surface names the tool with the same wordmark the HUD card carries. */
-constexpr char kTitle[] = "SUNRISE";
+constexpr char kTitle[] = "WORMWOOD";
 /** The hidden close action label is scoped by the main window. */
 constexpr char kCloseWidgetId[] = "##close";
 /** The close cross spans this fraction of its button, so it reads as a glyph and not a frame. */
@@ -155,7 +155,7 @@ void draw_companion_windows() noexcept {
     // again, centered on it because it stays at body size.
     ImGui::SetCursorPosY(
         titleY + ((std::max)(titleHeight - ImGui::GetTextLineHeight(), 0.0F) / kHalfExtent));
-    ImGui::TextDisabled(SUNRISE_VER_STRING);
+    ImGui::TextDisabled(WORMWOOD_VER_STRING);
 
     // A cross at the right edge of the title row, centered on it. It stays on the row the logo
     // opened, like the version, so the row and the separator below keep their places.
