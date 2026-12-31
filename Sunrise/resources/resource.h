@@ -32,12 +32,12 @@
 #define IDR_BOOTFLOW_TEXTURE_80A146D5 2031
 
 /** The four numeric fields of the version resource, in FILEVERSION order. */
-#define SUNRISE_VER_MAJOR 0
-#define SUNRISE_VER_MINOR 6
-#define SUNRISE_VER_PATCH 0
-#define SUNRISE_VER_BUILD 0
+#define WORMWOOD_VER_MAJOR 0
+#define WORMWOOD_VER_MINOR 1
+#define WORMWOOD_VER_PATCH 0
+#define WORMWOOD_VER_BUILD 0
 /** The same version as display text. Windows shows this string, not the four fields. */
-#define SUNRISE_VER_STRING "0.6.0.0"
+#define WORMWOOD_VER_STRING "0.1.0.0"
 
 /** SQLite schema, default rows, and upstream notice are embedded in the DLL. */
 #define IDR_INVESTMENT_SCHEMA 106

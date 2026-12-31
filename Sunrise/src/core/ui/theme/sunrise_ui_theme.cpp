@@ -23,42 +23,44 @@ constexpr ImVec2 kItemSpacing{10.0F, 6.0F};
 /** 7 by 4 padding gives navigation and settings controls one shared spacing. */
 constexpr ImVec2 kFramePadding{7.0F, 4.0F};
 
-/** Near-white text stays readable on every Sunrise panel. */
-constexpr ImVec4 kText{0.92F, 0.94F, 0.97F, 1.0F};
-/** Muted blue-gray text marks inactive or explanatory content. */
-constexpr ImVec4 kMutedText{0.48F, 0.53F, 0.61F, 1.0F};
-/** The darkest blue-gray forms the main window canvas. */
-constexpr ImVec4 kWindow{0.035F, 0.043F, 0.058F, 0.98F};
-/** A raised blue-gray separates child panels from the main canvas. */
-constexpr ImVec4 kPanel{0.055F, 0.066F, 0.087F, 1.0F};
-/** A lighter panel tone marks passive controls and scrollbars. */
-constexpr ImVec4 kControl{0.095F, 0.11F, 0.14F, 1.0F};
-/** The hover tone gives a restrained pointer response. */
-constexpr ImVec4 kControlHovered{0.14F, 0.16F, 0.20F, 1.0F};
-/** Sunrise orange identifies selection and active controls. */
-constexpr ImVec4 kAccent{0.95F, 0.42F, 0.16F, 1.0F};
-/** A brighter orange keeps hovered active controls distinct. */
-constexpr ImVec4 kAccentHovered{1.0F, 0.52F, 0.22F, 1.0F};
-/** A deeper orange keeps text contrast on pressed controls. */
-constexpr ImVec4 kAccentActive{0.82F, 0.31F, 0.10F, 1.0F};
-/** A cool low-contrast edge separates panels without bright outlines. */
-constexpr ImVec4 kBorder{0.16F, 0.19F, 0.24F, 1.0F};
-/** Selection uses a translucent accent so selected text stays readable. */
-constexpr ImVec4 kSelection{0.95F, 0.42F, 0.16F, 0.28F};
-/** An unselected tab sits between the panel and a passive control. */
-constexpr ImVec4 kTab{0.075F, 0.088F, 0.113F, 1.0F};
-/** A selected tab reads as part of the panel below it. */
-constexpr ImVec4 kTabSelected{0.12F, 0.14F, 0.175F, 1.0F};
-/** A table header sits one step above the panel it is drawn on. */
-constexpr ImVec4 kTableHeader{0.10F, 0.12F, 0.155F, 1.0F};
-/** Alternate table rows shift just enough to follow a wide row across. */
-constexpr ImVec4 kTableRowAlt{1.0F, 1.0F, 1.0F, 0.025F};
+/** Starlight ice-white stays crisp against deep celestial indigo panels. */
+constexpr ImVec4 kText{0.81F, 0.90F, 1.00F, 1.0F};
+/** Muted slate-blue marks inactive, dimmed, or explanatory text. */
+constexpr ImVec4 kMutedText{0.47F, 0.56F, 0.70F, 1.0F};
+/** Void midnight navy forms the main window canvas. */
+constexpr ImVec4 kWindow{0.035F, 0.055F, 0.102F, 0.98F};
+/** Deep nebula indigo separates child panels and popups from the canvas. */
+constexpr ImVec4 kPanel{0.078F, 0.129F, 0.220F, 1.0F};
+/** Slate-blue control tone marks passive buttons, frames, and scroll thumbs. */
+constexpr ImVec4 kControl{0.135F, 0.215F, 0.345F, 1.0F};
+/** Lighter celestial slate gives a restrained pointer response. */
+constexpr ImVec4 kControlHovered{0.195F, 0.300F, 0.460F, 1.0F};
+/** Amber-gold starlight identifies selection, checkmarks, and active accents. */
+constexpr ImVec4 kAccent{0.957F, 0.694F, 0.259F, 1.0F};
+/** Brighter flare gold keeps hovered active controls distinct. */
+constexpr ImVec4 kAccentHovered{1.000F, 0.810F, 0.430F, 1.0F};
+/** Ember-rust from the lower-right glow preserves text contrast on press. */
+constexpr ImVec4 kAccentActive{0.851F, 0.357F, 0.149F, 1.0F};
+/** Mid-tone celestial slate separates regions without harsh outlines. */
+constexpr ImVec4 kBorder{0.169F, 0.271F, 0.420F, 1.0F};
+/** Translucent gold-amber selection keeps highlighted text legible. */
+constexpr ImVec4 kSelection{0.957F, 0.694F, 0.259F, 0.26F};
+/** Unselected tabs sit between the panel and passive controls. */
+constexpr ImVec4 kTab{0.098F, 0.157F, 0.263F, 1.0F};
+/** Selected tabs blend into the active surface below them. */
+constexpr ImVec4 kTabSelected{0.155F, 0.245F, 0.390F, 1.0F};
+/** Table headers step slightly above the underlying panel. */
+constexpr ImVec4 kTableHeader{0.120F, 0.195F, 0.325F, 1.0F};
+/** Soft starlight tint separates alternating rows across wide tables. */
+constexpr ImVec4 kTableRowAlt{0.81F, 0.90F, 1.00F, 0.035F};
+/** Subtle rose-flare tint for secondary highlights/links if needed. */
+constexpr ImVec4 kRoseFlare{0.788F, 0.478F, 0.545F, 1.0F};
 /** A zero-alpha shadow turns off the unused second window edge. */
 constexpr ImVec4 kTransparent{};
 
 } // namespace
 
-/** Applies the Sunrise colors and a fresh DPI-scaled copy of every authored size. */
+/** Applies the celestial Freas-inspired colors and DPI-scaled sizes. */
 void apply() noexcept {
     const float fontSizeBase = ImGui::GetStyle().FontSizeBase;
     ImGuiStyle style{};
@@ -112,8 +114,6 @@ void apply() noexcept {
     colors[ImGuiCol_ResizeGripActive] = kAccentHovered;
     colors[ImGuiCol_TextSelectedBg] = kSelection;
     colors[ImGuiCol_NavCursor] = kAccent;
-    // Dear ImGui defaults these to its own blue, which is the only non-Sunrise colour left on a
-    // page built from tab bars and tables.
     colors[ImGuiCol_Tab] = kTab;
     colors[ImGuiCol_TabHovered] = kControlHovered;
     colors[ImGuiCol_TabSelected] = kTabSelected;
@@ -126,7 +126,7 @@ void apply() noexcept {
     colors[ImGuiCol_TableBorderLight] = kBorder;
     colors[ImGuiCol_TableRowBg] = kTransparent;
     colors[ImGuiCol_TableRowBgAlt] = kTableRowAlt;
-    colors[ImGuiCol_TextLink] = kAccent;
+    colors[ImGuiCol_TextLink] = kRoseFlare;
     colors[ImGuiCol_TreeLines] = kBorder;
     colors[ImGuiCol_DragDropTarget] = kAccent;
 

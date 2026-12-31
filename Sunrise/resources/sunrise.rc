@@ -27,8 +27,8 @@ IDR_BOOTFLOW_TEXTURE_80A146D5 RCDATA "bootflow/texture_80A146D5.dds"
 IDR_LOGO_SHEET RCDATA "logo_sheet.png"
 
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION SUNRISE_VER_MAJOR, SUNRISE_VER_MINOR, SUNRISE_VER_PATCH, SUNRISE_VER_BUILD
-PRODUCTVERSION SUNRISE_VER_MAJOR, SUNRISE_VER_MINOR, SUNRISE_VER_PATCH, SUNRISE_VER_BUILD
+FILEVERSION WORMWOOD_VER_MAJOR, WORMWOOD_VER_MINOR, WORMWOOD_VER_PATCH, WORMWOOD_VER_BUILD
+PRODUCTVERSION WORMWOOD_VER_MAJOR, WORMWOOD_VER_MINOR, WORMWOOD_VER_PATCH, WORMWOOD_VER_BUILD
 FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
 FILEFLAGS 0x0L
 FILEOS VOS_NT_WINDOWS32
@@ -40,13 +40,13 @@ BEGIN
         // 0409 is US English and 04B0 is UTF-16, which is the pair the VarFileInfo block declares.
         BLOCK "040904B0"
         BEGIN
-            VALUE "FileDescription", "Sunrise"
-            VALUE "FileVersion", SUNRISE_VER_STRING
-            VALUE "InternalName", "Sunrise"
+            VALUE "FileDescription", "Wormwood"
+            VALUE "FileVersion", WORMWOOD_VER_STRING
+            VALUE "InternalName", "Wormwood"
             // The shipped file carries the name the game delay-imports, not the module's own.
             VALUE "OriginalFilename", "steam_api64.dll"
-            VALUE "ProductName", "Sunrise"
-            VALUE "ProductVersion", SUNRISE_VER_STRING
+            VALUE "ProductName", "Wormwood"
+            VALUE "ProductVersion", WORMWOOD_VER_STRING
         END
     END
     BLOCK "VarFileInfo"
